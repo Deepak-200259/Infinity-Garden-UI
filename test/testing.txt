@@ -1,0 +1,7 @@
+Testing Emails - 
+
+1. id - test123@gmail.com , password - Test@123
+2. id - test321@gmail.com , password - Test@321
+3. id - deepak.s@virtualizetechnologies.com , password - Deepak@12345678
+4. id - deepak952002@gmail.com , password - Deepu@75280
+5. id - abcd1234@gmail.com , password - Abcd@123

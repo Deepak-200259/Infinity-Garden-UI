@@ -1,0 +1,31 @@
+{
+  "name": "threejs-journey-exercise",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3",
+    "vite": "^5.3.3",
+    "vite-plugin-restart": "^0.4.1"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.108.1",
+    "@react-three/fiber": "^8.16.8",
+    "@react-three/postprocessing": "2.16",
+    "@react-three/rapier": "^1.4.0",
+    "axios": "^1.10.0",
+    "gsap": "^3.13.0",
+    "leva": "^0.10.0",
+    "postprocessing": "6.35",
+    "r3f-perf": "^7.2.1",
+    "react": "18.3",
+    "react-dom": "18.3",
+    "react-loading-indicators": "^1.0.1",
+    "react-router-dom": "^7.6.2",
+    "three": "^0.166.1"
+  }
+}

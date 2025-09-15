@@ -1,0 +1,2441 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../public/fonts/inter/Inter-Regular.otf");
+}
+@font-face {
+  font-family: "MontserratRegular";
+  src: url("../public/fonts/montserrat/Montserrat-Regular.ttf");
+}
+@font-face {
+  font-family: "InterBold";
+  src: url("../public/fonts/inter/Inter-Bold.otf");
+}
+@font-face {
+  font-family: "InterLight";
+  src: url("../public/fonts/inter/Inter-Light-BETA.otf");
+}
+
+html,
+body,
+#root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.login-ui,
+.signup-ui,
+.forgot-password-ui,
+.otp-screen-ui,
+.change-password-ui,
+.homepage-ui,
+.garden-selection-ui,
+.memorial-garden-ui,
+.adam-smith-ui,
+.memory-of-adam-ui,
+.create-tribute-ui,
+.ambiance-ui,
+.plant-a-flower-ui {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  position: absolute;
+}
+
+.login-ui-content,
+.signup-content,
+.forgot-password-content,
+.otp-screen-content,
+.change-password-content,
+.homepage-content,
+.garden-selection-content,
+.memorial-garden-content,
+.adam-smith-content,
+.memory-of-adam-content,
+.create-tribute-content,
+.ambiance-screen-content,
+.plant-a-flower-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  /* min-width: 280px;
+  width: 540px; */
+  /* width: clamp(100%, 60vw, 50%); */
+  padding: 0px 20px;
+  user-select: none;
+}
+.create-tribute-content {
+  padding: 0px;
+}
+
+.logo-div,
+.signup-logo-div {
+  height: 30%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-logo-div {
+  margin-bottom: 25px;
+}
+
+.logo {
+  /* min-width: 100px;
+  max-width: 200px;
+  width: 40%; */
+  width: clamp(100px, 13vw, 180px);
+  height: auto;
+  user-select: none;
+  image-rendering: auto;
+
+  /* Safari seems to support, but seems deprecated and does the same thing as the others. */
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.content-div,
+.forgot-content {
+  width: 100%;
+  height: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.heading-div,
+.forgot-heading-div,
+.welcome-heading-div,
+.otp-heading-div,
+.change-password-heading-div,
+.garden-selection-heading-div,
+.adam-smith-heading-div,
+.memory-of-adam-heading-div {
+  color: #878787;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  width: 100%;
+}
+
+.heading,
+.forgot-heading,
+.welcome-heading,
+.otp-heading,
+.change-password-heading,
+.garden-selection-heading,
+.memorial-garden-heading,
+.adam-smith-heading,
+.memory-of-adam-heading {
+  font-family: InterBold;
+  font-weight: 1000;
+  font-size: clamp(24px, 3.5vw, 28px);
+  margin: 0px;
+  user-select: none;
+}
+
+.sub-heading,
+.forgot-subheading,
+.welcome-sub-heading,
+.garden-selection-sub-heading {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 2vw, 18px);
+  margin: 0px;
+  margin-top: 5px;
+  user-select: none;
+}
+
+.input-div,
+.forgot-input-div,
+.change-password-input-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.text-input-div,
+.signup-emailId-div,
+.signup-password-div,
+.signup-confirm-password-div,
+.signup-name-your-garden-div,
+.forgot-emailId-div,
+.change-password-div,
+.change-confirm-password-div {
+  width: 100%;
+  height: clamp(45px, 5vh, 70px);
+  display: flex;
+  border: 1.5px solid #000000;
+  border-radius: 40px;
+  margin-top: 15px;
+  gap: 5px;
+}
+
+.text-input {
+  border: none;
+  outline: 0px;
+  height: auto;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  line-height: 22px;
+  color: #525252;
+}
+
+.email-input-div,
+.password-input-div,
+.signup-email-input-div,
+.signup-password-input-div,
+.signup-confirm-password-input-div,
+.signup-name-your-garden-input-div,
+.forgot-email-input-div,
+.change-password-input-div,
+.change-confirm-password-input-div {
+  width: 100%;
+  user-select: none;
+}
+
+.email-tip,
+.password-tip,
+.confirm-password-tip,
+.name-your-garden-tip,
+.terms-and-conditions-tip,
+.forgot-email-tip,
+.otp-tip,
+.change-password-tip,
+.change-confirm-password-tip {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, 2vw, 18px);
+  color: #ff0000;
+  margin-top: 7px;
+  display: none;
+  margin-left: 10px;
+}
+
+.change-password-tip,
+.change-confirm-password-tip {
+  width: 100%;
+}
+
+.emailId-input,
+.password-input,
+.signup-emailId-input,
+.signup-password-input,
+.confirm-password-input,
+.name-your-garden-input,
+.forgot-emailId-input,
+.change-password-input,
+.confirm-password-input {
+  width: 85%;
+  background-color: transparent;
+  line-height: 30px;
+}
+
+.forgot-password-div {
+  width: 100%;
+  display: flex;
+  margin-top: 5px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.forgot-password {
+  border: none;
+  outline: 0px;
+  background-color: transparent;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  text-align: right;
+  margin-right: 10px;
+  font-size: clamp(14px, 2.2vw, 20px);
+  color: grey;
+  padding: 5px 0px;
+  user-select: none;
+  cursor: pointer;
+}
+
+.password-eye {
+  width: clamp(18px, 2.4vw, 28px);
+  height: auto;
+  margin-right: 10px;
+  margin-left: 5px;
+  background-color: transparent;
+}
+
+.email-icon,
+.password-icon,
+.name-your-garden-icon,
+.forgot-icon {
+  width: clamp(16px, 1.3vw, 28px);
+  height: auto;
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  margin-left: 10px;
+  margin-right: 5px;
+}
+
+.submit-div,
+.signup-submit-div,
+.forgot-submit-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.signin-button,
+.signup-button,
+.forgot-submit-button,
+.otp-send-button,
+.change-password-button,
+.lets-begin-button,
+.garden-selection-continue-button {
+  width: 100%;
+  height: clamp(45px, 5vh, 70px);
+  border-radius: 30px;
+  border: none;
+  outline: 0px;
+  background-color: #626262;
+  color: #ffffff;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.login-bottom-div {
+  width: 100%;
+  height: 25%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  color: grey;
+  user-select: none;
+  font-size: clamp(14px, 2.2vw, 20px);
+}
+.login-bottom-content span {
+  font-weight: 400;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.sign-up-button {
+  border: none;
+  outline: 0px;
+  background-color: transparent;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  font-weight: 600;
+  margin-top: 2%;
+  color: #626262;
+  user-select: none;
+  cursor: pointer;
+}
+
+.signup-back-button-container,
+.forgot-back-button-container,
+.otp-back-button-container,
+.change-password-back-button-container,
+.memorial-garden-top-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: clamp(20px, 3.5vw, 40px);
+  margin-left: clamp(20px, 3vw, 30px);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.signup-main-content,
+.forgot-main-content,
+.otp-main-content,
+.change-password-main-content,
+.memorial-garden-main-content,
+.adam-smith-main-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-back-button,
+.forgot-back-button,
+.otp-back-button,
+.change-password-back-button,
+.memorial-garden-blocks-button,
+.adam-smith-back-button,
+.adam-smith-blocks-button,
+.right-heading-button,
+.left-heading-button {
+  border: none;
+  outline: 0px;
+  background-color: #e2dfdf;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  font-weight: 1000;
+  color: #525252;
+  display: flex;
+  border-radius: 50%;
+  width: clamp(40px, 5vw, 60px);
+  height: clamp(40px, 5vw, 60px);
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  cursor: pointer;
+  /* box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.281); */
+}
+
+.signup-back-button-icon,
+.forgot-back-button-icon,
+.otp-back-button-icon,
+.change-password-back-button-icon,
+.memorial-garden-blocks-button-icon,
+.adam-smith-back-button-icon,
+.adam-smith-blocks-button-icon,
+.right-heading-button-icon,
+.left-heading-button-icon {
+  position: relative;
+  left: 0;
+  top: 0;
+  padding: 10px;
+  user-select: none;
+  width: clamp(16px, 2.75vw, 26px);
+}
+
+.signup-logo-div {
+  height: 25%;
+  align-items: end;
+}
+
+.signup-input-content-div {
+  height: 75%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
+.signup-terms-and-condition-div {
+  width: 100%;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  color: grey;
+  font-size: clamp(14px, 2.2vw, 20px);
+  margin: 15px 0px 5px 10px;
+  user-select: none;
+}
+
+.signup-terms-and-conditions {
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+  height: fit-content;
+  /* width: clamp(18px, 1.5vw, 24px);
+  height: clamp(18px, 1.5vw, 24px); */
+  accent-color: #626262;
+}
+
+.Terms-And-Conditions-Label {
+  margin-left: 10px;
+  margin-right: 10px;
+  font-size: clamp(10px, 1.5vw, 16px);
+}
+
+.signup-terms-content {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  margin-top: 10px;
+  user-select: none;
+}
+
+.Terms-And-Conditions-Button {
+  margin-left: 4px;
+  margin-right: 4px;
+  color: #525252;
+  user-select: none;
+  cursor: pointer;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.or-better-yet-div {
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  user-select: none;
+}
+
+.before-line,
+.after-line {
+  width: 30%;
+}
+
+.or-better-yet-label {
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  color: grey;
+  margin: 0;
+}
+
+.already-have-account-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  color: grey;
+  font-size: clamp(14px, 2.2vw, 20px);
+  gap: 5px;
+  user-select: none;
+}
+
+.sign-in-button {
+  border: none;
+  outline: 0px;
+  background-color: transparent;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  color: #525252;
+  text-decoration: underline;
+  text-underline-offset: 20%;
+  text-decoration-thickness: 2px;
+  padding: 0px 5px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.signup-bottom-div {
+  margin-top: 15px;
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+}
+
+.terms-and-conditions-tip {
+  margin-left: 20px;
+  margin-top: 5px;
+}
+
+.forgot-main-logo-icon-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 35%;
+  user-select: none;
+}
+
+.forget-logo-parent {
+  width: clamp(140px, 10vw, 200px);
+  height: clamp(140px, 10vw, 200px);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #626262;
+}
+.forgot-input-div {
+  margin-top: 20px;
+  gap: clamp(0px, 1.2vh, 20px);
+}
+.forgot-content {
+  height: 65%;
+  justify-content: start;
+  margin-top: 20px;
+}
+
+.navigation-btns-div {
+  height: 10%;
+  width: 100%;
+  top: 0;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.settings-icon-div,
+.help-icon-div {
+  width: 50%;
+  height: 100%;
+}
+
+.settings-icon-div {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: clamp(20px, 3.5vw, 40px);
+  margin-left: clamp(20px, 3vw, 30px);
+}
+
+.help-icon-div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: clamp(20px, 3.5vw, 40px);
+  margin-right: clamp(20px, 3vw, 30px);
+}
+
+.settings-btn-div,
+.help-btn-div {
+  width: clamp(40px, 5vw, 60px);
+  height: clamp(40px, 5vw, 60px);
+  background: #e2dfdf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.settings-icon {
+  width: clamp(14px, 2.8vw, 30px);
+  height: auto;
+  user-select: none;
+}
+.help-icon {
+  width: clamp(18px, 2.8vw, 30px);
+  height: auto;
+  user-select: none;
+}
+
+.main-logo-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60%;
+}
+
+.welcome-bottom-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 40%;
+}
+.welcome-heading-div {
+  align-items: center;
+  height: 33%;
+}
+.welcome-heading {
+  font-size: clamp(32px, 4.7vw, 40px);
+  color: #626262;
+}
+.welcome-sub-heading-div {
+  height: 30%;
+  width: 100%;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  text-align: center;
+  font-size: clamp(18px, 2.8vw, 24px);
+  background: #e8e5e5;
+  color: #acacac;
+  border-radius: 10px;
+  padding: 12px 16px;
+  line-height: clamp(20px, 2.85vw, 26px);
+  resize: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.welcome-sub-heading-div::placeholder {
+  color: #acacac;
+}
+.welcome-sub-heading {
+  font-size: clamp(18px, 2.8vw, 24px);
+  line-height: 24px;
+  margin: 10px;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  color: #acacac;
+  text-align: center;
+}
+
+.lets-begin-div,
+.garden-selection-continue-div {
+  height: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.otp-main-content,
+.change-password-main-content {
+  justify-content: start;
+}
+
+.otp-heading-div,
+.change-password-heading-div {
+  height: 10%;
+  margin-top: 100px;
+  justify-content: end;
+}
+
+.otp-heading,
+.change-password-heading {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: clamp(20px, 2.8vw, 24px);
+  color: #626262;
+}
+
+.otp-input-content-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(150px, 20vw, 250px);
+  margin-top: 20px;
+}
+
+.otp-input-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: clamp(70px, 10vw, 120px);
+  gap: clamp(10px, 2vw, 20px);
+}
+
+.otp-input {
+  width: clamp(50px, 10vw, 60px);
+  height: clamp(50px, 10vw, 60px);
+  border-radius: 10px;
+  border: 1px solid #a0a0a0;
+  font-size: clamp(24px, 2.8vw, 32px);
+  text-align: center;
+  margin: 0px 10px;
+  font-family: InterBold, Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  outline: none;
+  color: #3d3d3d;
+}
+
+.otp-input:focus {
+  outline: none;
+  box-shadow: 0px 0px 10px #868686ad;
+}
+
+.otp-tip {
+  margin: 0px;
+  margin-top: 10px;
+}
+
+.resend-otp-timer-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.resend-otp-text {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 16px);
+  color: #000000;
+  font-weight: 500;
+}
+
+.resend-otp-text.enabled {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2.5px;
+}
+
+.resend-otp-timer {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 16px);
+  color: #626262;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.garden-selection-heading-div {
+  height: 13%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.garden-selection-heading {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(24px, 2.8vw, 28px);
+  color: #878787;
+  font-weight: 1000;
+  margin: 0px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.garden-selection-sub-heading {
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #878787;
+  font-size: clamp(16px, 2.2vw, 18px);
+  line-height: 23px;
+  letter-spacing: 0.5px;
+}
+
+.garden-selection-content {
+  width: 100%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+}
+
+.garden-selection-main-content {
+  height: 70%;
+  width: 90%;
+  margin-top: 20px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.garden-item-div {
+  width: 100%;
+}
+
+.garden-selection-main-content div {
+  width: 100%;
+}
+
+.garden-item-div {
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: clamp(50px, 4vw, 120px);
+  background: #d9d9d99d;
+  border-radius: 10px;
+  margin: 10px 0px;
+  cursor: pointer;
+}
+
+.garden-name {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2.2vw, 16px);
+  font-weight: 400;
+  margin: 0px;
+  text-align: center;
+  color: #626262;
+}
+
+.garden-item-div.selected {
+  background: #c9c9c9 !important;
+  color: #000000 !important;
+}
+
+.garden-selection-continue-div {
+  height: 15%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-hightlighted {
+  color: #000000 !important;
+}
+
+.memorial-garden-content {
+  padding: 0px;
+}
+
+.memorial-garden-heading-div,
+.adam-smith-heading-div,
+.memory-of-adam-heading-div,
+.screen-main-heading-div {
+  width: 100%;
+  height: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+
+.memorial-garden-heading,
+.adam-smith-heading,
+.memory-of-adam-heading,
+.main-heading {
+  font-size: clamp(18px, 3vw, 28px);
+  color: #878787;
+  font-weight: 700;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.memorial-garden-blocks-button,
+.right-heading-button {
+  right: 0;
+  position: absolute;
+  left: auto;
+  margin-left: 0px;
+  margin-right: clamp(20px, 3vw, 30px);
+}
+
+.adam-smith-back-button,
+.left-heading-button {
+  left: 0;
+  position: absolute;
+  margin-left: clamp(20px, 3vw, 30px);
+}
+
+.canvas-main-content {
+  width: 100%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #c4c4c4;
+  border-radius: 10px 10px 0px 0px;
+}
+
+#memorial-garden-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.garden-memorial-navigation-tab {
+  width: 100%;
+  height: clamp(70px, 9vh, 120px);
+  bottom: 0;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.garden-memorial-navigation-tab-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9d9d9;
+  border-radius: 30px 30px 0px 0px;
+}
+
+.memorial-garden-nav-btn {
+  width: 18%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navigation-button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 5;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border: 0px;
+  padding: 5px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.navigation-button-image-div {
+  width: 100%;
+  height: 65%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navigation-button-image {
+  width: clamp(20px, 3.5vh, 50px);
+  height: auto;
+}
+
+.navigation-button-name {
+  height: 35%;
+  align-self: center;
+  justify-self: flex-end;
+  font-size: clamp(8px, 1.75vw, 12px);
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  text-align: center;
+  letter-spacing: 0.75px;
+  margin: 0;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.live-performance-navigation-button {
+  width: 30%;
+}
+
+.semicircle {
+  height: clamp(35px, 7.5vw, 50px);
+  width: clamp(80px, 15vw, 110px);
+  background-color: #c4c4c4;
+  clip-path: ellipse(50% 100% at 50% 100%);
+  rotate: 180deg;
+  position: absolute;
+  margin: 0 0;
+  top: 0;
+}
+
+.live-performance-navigation-button {
+  width: 30%;
+  position: absolute;
+  height: 150%;
+  left: 50%;
+  bottom: 10%;
+  transform: translate(-50%, -15%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.live-performance-navigation-button-div {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.navigation-button-bottom-name {
+  position: relative;
+  top: clamp(30px, 55%, 65px);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  text-align: center;
+  letter-spacing: 0.75px;
+  font-size: clamp(8px, 1.75vw, 12px);
+  font-weight: 1000;
+  margin: 5px 5px;
+}
+
+.center-navigation-button {
+  width: clamp(60px, 11vw, 100px);
+  height: clamp(60px, 11vw, 100px);
+  background: #d9d9d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 0px;
+  cursor: pointer;
+}
+
+.center-navigation-button-image {
+  width: clamp(25px, 4vh, 70px);
+  height: auto;
+}
+
+.memorial-garden-add-tribute-button-div {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  right: 0;
+  top: clamp(100px, 10%, 150px);
+}
+
+.memorial-garden-add-tribute-button,
+.adam-smith-blocks-button {
+  border: none;
+  outline: 0px;
+  background-color: #828282;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  font-weight: 1000;
+  color: #ffffff;
+  display: flex;
+  border-radius: 50%;
+  width: clamp(40px, 6vw, 60px);
+  height: clamp(40px, 6vw, 60px);
+  line-height: 50px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  cursor: pointer;
+  position: absolute;
+  top: clamp(90px, 12%, 150px);
+  right: 0;
+  margin-right: clamp(20px, 3vw, 30px);
+}
+.adam-smith-blocks-button {
+  background: #e2dfdf;
+}
+
+.memorial-garden-add-tribute-plus-icon {
+  width: clamp(40px, 6vw, 60px);
+  align-self: center;
+  justify-self: center;
+}
+
+/* TEMPORARY DATA BEGAN*/
+
+.memorial-garden-temporary-data {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  translate: 0% -50%;
+}
+.memorial-garden-temporary-data div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memorial-garden-temporary-data div:first-child img {
+  width: clamp(150px, 20vh, 350px);
+}
+
+.memorial-garden-temp-img {
+  margin-top: 80px;
+  margin-left: 10px;
+}
+.memorial-garden-temporary-data div:last-child img {
+  cursor: pointer;
+}
+
+.memorial-garden-temporary-data div:last-child img:nth-child(1) {
+  width: clamp(100px, 20vh, 200px);
+}
+.memorial-garden-temporary-data div:last-child img:nth-child(2) {
+  width: clamp(80px, 15vh, 150px);
+  margin-right: 10px;
+}
+.memorial-garden-temporary-data div:last-child img:nth-child(3) {
+  width: clamp(85px, 17.5vh, 175px);
+}
+
+.adam-smith-content,
+.plant-a-flower-content {
+  padding: 0px;
+}
+
+.adam-smith-memories-div {
+  height: 60%;
+  width: 100%;
+  background: #c4c4c4;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.adam-smith-middle-popup-message-modal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
+  top: 33%;
+  height: max-content;
+  flex-direction: column;
+  position: absolute;
+}
+
+.adam-smith-middle-popup-message-modal {
+  width: 100%;
+  background: #d2d2d2;
+  display: flex;
+  z-index: 2;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 20px;
+  box-shadow: 0px 4px 20px 0px #00000040;
+}
+
+.adam-smith-message,
+.adam-smith-message-2 {
+  width: 100%;
+  font-family: MontserratRegular, Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(13px, 3vw, 24px);
+  font-weight: 600;
+  color: #7c7a7a;
+  margin: 10px 0px;
+  font-style: italic;
+  letter-spacing: 0.85px;
+  margin-left: 10px;
+  margin-right: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.adam-smith-message-2 {
+  color: #3b3b3b;
+}
+
+.adam-smith-bottom-buttons-div {
+  width: 100%;
+  height: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.adam-smith-button-div-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 5%;
+  height: 60%;
+}
+
+.adam-smith-bottom-button {
+  margin-top: 20px;
+  width: clamp(80px, 13vw, 110px);
+  height: clamp(100px, 16vw, 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  background-color: #cecdcd7b;
+  border-radius: 10px;
+}
+
+.adam-smith-button-img {
+  height: 60%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.adam-smith-button-img img {
+  width: clamp(24px, 4vh, 60px);
+  height: auto;
+}
+
+.button-title {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(8px, 2.2vw, 16px);
+  font-weight: 500;
+  margin: 5px;
+  color: #878787;
+}
+
+.adam-smith-leave-button-container {
+  width: 100%;
+  height: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.adam-smith-leave-button {
+  background: #626262;
+  color: white;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 500;
+  width: clamp(100px, 40%, 300px);
+  height: clamp(40px, 50%, 80px);
+  border: 0px;
+  padding: 10px 0px;
+  border-radius: 40px;
+  margin-top: 20px;
+}
+
+.profile-info-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: absolute;
+  top: 12%;
+  text-align: center;
+}
+
+.flower-icon {
+  z-index: 0;
+  width: clamp(100px, 18vh, 250px);
+  height: auto;
+  filter: grayscale(100%);
+}
+
+.profile-div {
+  width: clamp(86px, 20vw, 110px);
+  height: clamp(86px, 20vw, 110px);
+  border-radius: 50%;
+  position: relative;
+  top: 0%;
+  background-color: #dddddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-year-lived {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  text-align: center;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 20.7px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+  color: #878787;
+  position: relative;
+}
+
+.echoes-of-the-heart-div {
+  position: absolute;
+  display: flex;
+  top: 38%;
+  right: 8%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.echoes-of-the-heart-label {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  font-size: clamp(10px, 2vw, 14px);
+  line-height: 100%;
+  letter-spacing: 0.6px;
+  margin-top: 10px;
+  text-align: center;
+  color: #8b8a8a;
+}
+
+.memory-of-adam-navigation-tab {
+  width: 100%;
+  height: clamp(40px, 5%, 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memory-of-adam-navigation-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #f8f8f8;
+  box-shadow: 0px 1px 13px 0px #00000024;
+  border-radius: 25px;
+}
+
+.memory-of-adam-nav-item {
+  width: 25%;
+  text-align: center;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: clamp(14px, 2vw, 22px);
+  letter-spacing: 0.5px;
+  text-align: center;
+  vertical-align: bottom;
+  color: #adadad;
+}
+
+.memory-of-adam-nav-item.selected {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 3px;
+  text-underline-offset: clamp(3px, 20%, 5px);
+  color: #000000;
+}
+
+.memory-of-adam-app-gallery {
+  width: 100%;
+  height: 85%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memory-of-adam-app-gallery-content {
+  width: 100%;
+  height: 90%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding: 0 12px;
+  align-content: start;
+}
+
+.memory-of-adam-uploaded-button,
+.memory-of-adam-upload-button {
+  aspect-ratio: 1 / 1;
+  background: #0000009e;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 150px;
+}
+.memory-of-adam-upload-button-content {
+  width: 85%;
+  height: 85%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border: 1px dashed #ffffff52;
+  border-radius: 4px;
+}
+
+.upload-button-icon {
+  width: clamp(30px, 4vh, 50px);
+  height: auto;
+  margin-top: 20px;
+}
+
+.upload-media-label {
+  width: 100%;
+  font-family: InterLight, Arial, Helvetica, sans-serif;
+  font-size: clamp(10px, 2vw, 16px);
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: #ffffff;
+  width: 100%;
+}
+
+.hidden-file-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.video-preview-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.video-uploaded-icon {
+  filter: grayscale(100%);
+}
+
+.video-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.audio-preview {
+  background: #f2f2f2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.audio-preview-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.audio-element {
+  width: 80px;
+  outline: none;
+}
+
+.media-item.hidden {
+  display: none;
+}
+
+.loader-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3b3b3b2f;
+}
+
+.create-tribute-form {
+  width: 100%;
+  height: 78%;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+.create-tribute-form-bg {
+  width: 85%;
+  height: max-content;
+  background: #c4c4c4;
+  box-shadow: 0px 4px 20px 0px #00000040;
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.tribute-for-div,
+.honoring-or-celebrating,
+.choose-memorial-type,
+.decoration-type,
+.upload-media-type,
+.personal-message-div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+}
+.create-tribute-form-heading {
+  font-family: Inter;
+  width: 95%;
+  text-align: left;
+  font-weight: 600;
+  font-size: clamp(16px, 2vw, 24px);
+  margin: clamp(10px, 1.5vw, 16px) 10px clamp(10px, 1.5vw, 16px) 20px;
+  margin-left: 10px;
+  line-height: 100%;
+  color: #353535;
+}
+
+.create-tribute-input-div {
+  width: 100%;
+  height: clamp(40px, 6vh, 80px);
+  margin-bottom: 10px;
+}
+
+.create-tribut-input {
+  width: 98%;
+  height: 100%;
+  border: 0px;
+  padding-left: 2%;
+  font-size: clamp(14px, 2vw, 20px);
+  font-family: MontserratRegular, Arial, Helvetica, sans-serif;
+  border-radius: 100px;
+  background-color: white;
+  color: #626262;
+  outline: 0px;
+}
+
+.create-tribute-date-inputs {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.birth-date-div,
+.legacy-date-div {
+  width: 50%;
+  position: relative;
+}
+
+.birth-date,
+.legacy-date {
+  width: 94%;
+  padding-inline-start: 0px;
+  padding-left: 3%;
+  height: clamp(40px, 6vh, 80px);
+  font-size: clamp(14px, 2vw, 20px);
+  font-family: MontserratRegular, Arial, Helvetica, sans-serif;
+  border: 0px;
+  border-radius: 100px;
+}
+
+.birth-date {
+  left: 0;
+}
+.legacy-date {
+  position: absolute;
+  right: 0;
+}
+
+.birth-date[type="date"],
+.legacy-date[type="date"] {
+  border: 0px;
+  outline: 0px;
+  padding-block: 1px;
+  padding-inline: 1px;
+}
+
+.upload-label {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  font-size: clamp(14px, 2vw, 20px);
+  height: clamp(40px, 6vh, 80px);
+  font-family: MontserratRegular, Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+.create-tribute-error-tip {
+  width: 95%;
+  margin-top: 5px;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(10px, 2vw, 16px);
+  color: red;
+  margin-bottom: 10px;
+}
+
+.uploaded-file-preview {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #444;
+  padding: 6px;
+}
+
+.uploaded-file-name {
+  font-weight: 500;
+  color: #000;
+  word-break: break-word;
+}
+
+.upload-label img {
+  position: relative;
+  right: 0;
+  margin-right: 0;
+}
+
+select.create-tribut-input {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-tribute-bottom-buttons {
+  width: 100%;
+  height: 12%;
+  gap: clamp(8px, 2vw, 20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.save-button,
+.preview-button {
+  width: 40%;
+  padding: 20px;
+  border: 1px solid #626262;
+  background: #626262;
+  color: white;
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  border-radius: 100px;
+}
+
+.preview-button {
+  background: white;
+  color: #626262;
+}
+
+.form-choosing-options {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 5%;
+}
+
+.form-option {
+  width: 25%;
+  height: inherit;
+  background: linear-gradient(0deg, #ffffff, #ffffff),
+    linear-gradient(0deg, rgba(206, 205, 205, 0.5), rgba(206, 205, 205, 0.5));
+  width: clamp(80px, 13vw, 110px);
+  height: clamp(100px, 16vw, 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.form-option-icon {
+  font-family: Inter;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 40px);
+  margin-top: 20px;
+  margin-bottom: 5px;
+  line-height: 47.25px;
+  height: 60%;
+  text-align: center;
+}
+
+.form-option-lable {
+  font-family: Inter;
+  font-weight: 500;
+  font-size: 10.8px;
+  line-height: clamp(12px, 1.15vw, 20px);
+  text-align: center;
+  margin-bottom: 5px;
+  color: #878787;
+  height: 40%;
+  font-size: clamp(10px, 1vw, 16px);
+}
+
+.form-option-icon {
+  font-size: clamp(24px, 4vw, 50px);
+  filter: grayscale(100%);
+}
+
+img.form-option-icon {
+  width: clamp(24px, 4vh, 60px);
+}
+.create-tribute-personal-message {
+  width: 94%;
+  margin-bottom: 20px;
+  font-family: MontserratRegular;
+  font-weight: 500;
+  padding: 10px;
+  font-size: clamp(11px, 1.3vw, 14px);
+  line-height: 21px;
+  border-radius: 8px;
+  border: 0px;
+  resize: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.choose-memorial-type .form-choosing-options .form-option {
+  justify-content: end;
+}
+.choose-memorial-type .form-choosing-options .form-option .form-option-lable {
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+
+.form-option-lable {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+select.create-tribut-input:focus-visible {
+  border: 0px;
+  outline: 0px;
+}
+
+select:hover,
+select:focus {
+  background: #a3a3a3;
+  color: white;
+}
+
+.select-celebration-dropdown {
+  color: #626262;
+}
+
+.select-celebration-dropdown::picker-icon {
+  transition: 0.4s rotate;
+  color: #626262;
+}
+.select-celebration-dropdown:open::picker-icon {
+  rotate: 180deg;
+}
+
+.select-celebration-dropdown::picker(select) {
+  border: none;
+  width: 100%;
+}
+.select-celebration-dropdown option:first-child {
+  display: none;
+}
+
+.select-celebration-dropdown {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: #fff;
+  padding: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+option {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  border: 0px solid #ffffff;
+  color: #626262;
+  background: #ffffff;
+  padding: 10px;
+  transition: 0.4s;
+}
+
+option:hover,
+option:focus {
+  background-color: #3b3b3b;
+  color: white;
+}
+
+.upload-label-div {
+  width: 92%;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-photo-icon {
+  position: absolute;
+  right: 0;
+  width: clamp(18px, 5%, 24px);
+}
+
+.decoration-type .create-tribute-error-tip,
+.upload-media-type .create-tribute-error-tip,
+.choose-memorial-type .create-tribute-error-tip {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.choose-memorial-type .form-choosing-options .form-option:hover,
+.decoration-type .form-choosing-options .form-option:hover {
+  background: #bcbcbc;
+}
+
+.choose-memorial-type .form-choosing-options .form-option.selected,
+.decoration-type .form-choosing-options .form-option.selected {
+  background: #acacac;
+}
+
+.choose-memorial-type
+  .form-choosing-options
+  .form-option.selected
+  .form-option-lable,
+.decoration-type
+  .form-choosing-options
+  .form-option.selected
+  .form-option-lable {
+  color: white !important;
+}
+
+.choose-memorial-type
+  .form-choosing-options
+  .form-option:hover
+  .form-option-lable,
+.decoration-type .form-choosing-options .form-option:hover .form-option-lable {
+  color: white !important;
+}
+
+.form-option {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  background-color: #f9f9f9;
+}
+
+.form-option-preview {
+  width: 80%;
+  margin-top: 10px;
+  height: fit-content;
+  object-fit: cover;
+  display: block;
+}
+
+.form-option-icon {
+  max-width: 60%;
+  max-height: 60%;
+}
+
+.form-option-lable {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.ambiance-main-content {
+  width: 100%;
+  height: 78%;
+  display: flex;
+  justify-content: start;
+  overflow-x: hidden;
+  align-items: center;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ambiance-bottom-button-div {
+  width: 100%;
+  height: 12%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.ambiance-apply-changes-button {
+  width: 95%;
+  height: clamp(60px, 5vh, 100px);
+  background: #626262;
+  color: white;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2vw, 20px);
+  border: 0px;
+  border-radius: 100px;
+}
+
+.ambiance-sub-heading {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  text-align: center;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2vw, 20px);
+  color: #878787;
+}
+
+.ambiance-visual-options-div {
+  width: 100%;
+  display: flex;
+  margin-top: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.ambiance-mini-heading {
+  width: 100%;
+  margin-left: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 2.3vw, 24px);
+  line-height: clamp(23px, 2.45vw, 30px);
+  color: #878787;
+}
+
+.ambiance-visual-option {
+  width: 95%;
+  height: clamp(50px, 6vh, 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9d9d9;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+
+.ambiance-visual-option.selected {
+  background: #b1b1b1;
+}
+
+.ambiance-visual-option.selected .ambiance-visual-option-name {
+  color: #000;
+}
+
+.ambiance-visual-option-name {
+  width: 100%;
+  position: relative;
+  text-align: center;
+  color: #626262;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2vw, 20px);
+  padding: 10px 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.switch {
+  position: absolute;
+  right: 10px;
+  translate: -50%;
+  display: inline-block;
+  width: 43px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 15px;
+  left: 4px;
+  bottom: 2.5px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #000000;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196f3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.flower-editor-div {
+  width: 90%;
+  position: relative;
+  margin-top: 20px;
+  height: clamp(200px, 25vh, 300px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flower-editor-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  background: #ffffff3d;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px 0px #00000040;
+}
+
+.flower-editor-bg img {
+  width: clamp(180px, 30vw, 200px);
+  height: auto;
+}
+
+.plant-a-flower-main-content {
+  width: 100%;
+  height: 78%;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.plant-a-flower-info {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.flower-modification-settings {
+  width: 90%;
+  height: fit-content;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #c4c4c4;
+}
+
+.flower-modification-settings-heading {
+  width: 90%;
+  margin-top: 20px;
+  text-align: left;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.flower-options {
+  width: 90%;
+  height: clamp(100px, 12.5vh, 140px);
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  justify-content: center;
+  align-items: center;
+  justify-items: center
+}
+
+.flower-container {
+  width: 90%;
+  height: 100%;
+}
+
+.flower-icon-container {
+  width: 100%;
+  height: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  background: linear-gradient(0deg, #ffffff, #ffffff),
+    linear-gradient(0deg, rgba(206, 205, 205, 0.5), rgba(206, 205, 205, 0.5));
+  box-shadow: 0px 1.95px 1.95px 0px #0000000f;
+  border-radius: 3px;
+}
+
+.flower-icon-container img {
+  width: clamp(60px, 10vw, 80px);
+}
+
+.flower-container:last-child .flower-icon-container {
+  align-items: center;
+}
+
+.see-more-btn {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+.flower-name,
+.flower-symbolized-for {
+  width: 100%;
+  text-align: center;
+  font-family: Inter;
+  font-weight: 500;
+  margin-top: 5px;
+  font-size: clamp(8px, 1vw, 10px);
+  line-height: 11.38px;
+  text-align: center;
+  color: #878787;
+}
+.flower-symbolized-for {
+  font-size: clamp(8px, 1vw, 10px);
+  margin-top: 2px;
+}
+
+@media (min-width: 300px) and (max-width: 400px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 100%;
+  }
+
+  .adam-smith-middle-popup-message-modal-container {
+    width: 85%;
+    top: 35%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(65px, 1fr));
+  }
+  .memory-of-adam-uploaded-button,
+  .memory-of-adam-upload-button {
+    min-width: 95px;
+  }
+  .create-tribute-form {
+    width: 100%;
+  }
+}
+@media (min-width: 400px) and (max-width: 768px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 90%;
+  }
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content {
+    width: 100%;
+  }
+
+  .adam-smith-middle-popup-message-modal-container {
+    width: 80%;
+    top: 38%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(75px, 1fr));
+  }
+  .memory-of-adam-uploaded-button,
+  .memory-of-adam-upload-button {
+    min-width: 98px;
+  }
+  .create-tribute-form {
+    width: 95%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 70%;
+  }
+
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content {
+    width: 100%;
+  }
+
+  .adam-smith-middle-popup-message-modal-container {
+    width: 60%;
+    top: 36%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(75px, 1fr));
+  }
+  .create-tribute-form {
+    width: 75%;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 50%;
+  }
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content {
+    width: 100%;
+  }
+  .adam-smith-middle-popup-message-modal-container {
+    width: 60%;
+    top: 35%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(80px, 1fr));
+  }
+  .create-tribute-form {
+    width: 65%;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1920px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 40%;
+  }
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content {
+    width: 100%;
+  }
+  .adam-smith-middle-popup-message-modal-container {
+    width: 50%;
+    top: 35%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(80px, 1fr));
+  }
+  .create-tribute-form {
+    width: 55%;
+  }
+}
+
+@media (min-width: 1920px) {
+  .login-ui-content,
+  .signup-content,
+  .forgot-password-content,
+  .homepage-content,
+  .change-password-content,
+  .garden-selection-content,
+  .memorial-garden-content,
+  .adam-smith-content,
+  .create-tribute-content,
+  .ambiance-screen-content,
+  .plant-a-flower-content {
+    width: 30%;
+  }
+  .memorial-garden-content,
+  .adam-smith-content,
+  .memory-of-adam-content,
+  .create-tribute-content {
+    width: 100%;
+  }
+  .adam-smith-middle-popup-message-modal-container {
+    width: 40%;
+    top: 35%;
+  }
+  .memory-of-adam-app-gallery-content {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .flower-options {
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+  }
+  .create-tribute-form {
+    width: 50%;
+  }
+}
